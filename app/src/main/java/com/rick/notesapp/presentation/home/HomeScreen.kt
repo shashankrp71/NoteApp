@@ -39,7 +39,9 @@ import com.rick.notesapp.presentation.home.viewmodel.HomeViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen() {
+fun HomeScreen(
+    onCreateNote: () -> Unit
+) {
     val viewModel: HomeViewModel = hiltViewModel<HomeViewModel>()
     val noteItems by viewModel.notesState.collectAsState()
     Scaffold(
@@ -78,6 +80,7 @@ fun HomeScreen() {
             FloatingActionButton(
                 onClick = {
                     // navigate to create screen
+                    onCreateNote()
                 }
             ){
                 Icon(
